@@ -1,0 +1,20 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python train.py --force
+    deps:
+    - path: data/iris.csv
+      hash: md5
+      md5: 21d441a28bce4417276097df955afc50
+      size: 2928
+    - path: train.py
+      hash: md5
+      md5: 097a24fe842c41ad0ebb0f4e84593bdc
+      size: 2150
+  register:
+    cmd: python register_model.py
+    deps:
+    - path: register_model.py
+      hash: md5
+      md5: 3de2f59b85eb7f65cb96f4a2de5f61ad
+      size: 1105

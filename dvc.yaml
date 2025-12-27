@@ -1,0 +1,10 @@
+stages:
+  train:
+    cmd: python train.py --force
+    deps:
+    - data/iris.csv
+    - train.py
+  register:
+    cmd: python register_model.py
+    deps:
+    - register_model.py
